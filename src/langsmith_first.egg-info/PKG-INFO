@@ -1,0 +1,64 @@
+Metadata-Version: 2.4
+Name: langsmith-first
+Version: 0.1.0
+Summary: A simple Python demo application for LangSmith tracing
+Requires-Python: >=3.10
+Description-Content-Type: text/markdown
+Requires-Dist: langsmith>=0.2.11
+Requires-Dist: python-dotenv>=1.0.1
+
+# LangSmith Python Demo App
+
+This project is a small Python application that demonstrates LangSmith tracing with a simple QA flow and a local evaluation loop.
+
+## What it demonstrates
+
+- Nested traced functions using `@traceable`
+- A single-question workflow (`ask` command)
+- A batch evaluation workflow (`eval` command)
+- Environment-variable-based LangSmith configuration
+
+## Prerequisites
+
+- Python 3.10+
+- A LangSmith account and API key (for viewing traces)
+
+## Setup
+
+1. Create and activate a virtual environment:
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+```
+
+2. Install dependencies:
+
+```bash
+pip install -e .
+```
+
+3. Configure environment variables:
+
+```bash
+cp .env.example .env
+# Edit .env and set LANGSMITH_API_KEY
+```
+
+## Run
+
+Ask one question:
+
+```bash
+python -m langsmith_demo.app ask "What is LangSmith used for?"
+```
+
+Run local evaluation:
+
+```bash
+python -m langsmith_demo.app eval
+```
+
+## View traces
+
+When `LANGSMITH_TRACING=true` and `LANGSMITH_API_KEY` is set, open your LangSmith project (`LANGSMITH_PROJECT`) in the LangSmith UI to inspect traces.
